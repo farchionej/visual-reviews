@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ray Dalio Visual Review</title>
+  <title>Ray Dalio Visual Essay</title>
   <style>
     :root {
       --ink: #171512;
-      --muted: #6f685f;
-      --faint: #968b7e;
-      --paper: #f8f0e3;
-      --paper-2: #fffaf0;
-      --line: #deceb8;
+      --muted: #70685e;
+      --faint: #968a7a;
+      --paper: #f7eedf;
+      --paper-2: #fff9ed;
+      --line: #dfccb2;
       --orange: #c86131;
-      --red: #a9372d;
+      --red: #a53a31;
       --blue: #245f9f;
-      --green: #546b3e;
-      --shadow: rgba(70, 47, 25, 0.15);
+      --green: #576b42;
+      --gold: #bf8c35;
+      --shadow: rgba(73, 48, 24, 0.16);
     }
 
     * {
@@ -30,13 +31,13 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 12% -6%, rgba(198, 97, 49, 0.18), transparent 28rem),
-        radial-gradient(circle at 100% 12%, rgba(36, 95, 159, 0.12), transparent 26rem),
-        linear-gradient(180deg, #fff8ed 0%, var(--paper) 52%, #efe0cd 100%);
+        radial-gradient(circle at 8% -4%, rgba(198, 97, 49, 0.22), transparent 30rem),
+        radial-gradient(circle at 100% 10%, rgba(36, 95, 159, 0.14), transparent 28rem),
+        linear-gradient(180deg, #fff8eb 0%, var(--paper) 46%, #ead7bd 100%);
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
       font-size: 17px;
-      line-height: 1.55;
+      line-height: 1.56;
     }
 
     body::before {
@@ -45,19 +46,19 @@
       z-index: -1;
       pointer-events: none;
       content: "";
-      opacity: 0.26;
+      opacity: 0.22;
       background-image:
         linear-gradient(rgba(23, 21, 18, 0.06) 1px, transparent 1px),
         linear-gradient(90deg, rgba(23, 21, 18, 0.05) 1px, transparent 1px);
       background-size: 34px 34px;
-      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
     }
 
     .progress {
       position: fixed;
       top: 0;
       left: 0;
-      z-index: 20;
+      z-index: 40;
       width: 100%;
       height: 4px;
       background: rgba(23, 21, 18, 0.08);
@@ -67,47 +68,67 @@
       display: block;
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--orange), var(--red));
+      background: linear-gradient(90deg, var(--orange), var(--red), var(--blue));
     }
 
     main {
-      width: min(100%, 920px);
+      width: min(100%, 940px);
       margin: 0 auto;
-      padding: 22px 16px 70px;
+      padding: 22px 15px 80px;
+    }
+
+    section,
+    figure {
+      margin: 0;
     }
 
     .hero {
-      min-height: 86vh;
+      min-height: 92vh;
       display: grid;
       align-content: center;
-      gap: 24px;
+      gap: 22px;
       padding: 42px 0 24px;
     }
 
-    .hero-card,
     .panel,
+    .hero-card,
+    .image-card,
     .step,
-    .image-wrap {
+    .map-node,
+    .score,
+    .force,
+    .indicator {
       border: 1px solid var(--line);
-      background: rgba(255, 250, 240, 0.86);
-      box-shadow: 0 24px 70px var(--shadow);
+      background: rgba(255, 249, 237, 0.88);
+      box-shadow: 0 24px 72px var(--shadow);
       backdrop-filter: blur(8px);
     }
 
     .hero-card {
       position: relative;
       overflow: hidden;
-      border-radius: 34px;
-      padding: clamp(24px, 6vw, 54px);
+      border-radius: 36px;
+      padding: clamp(24px, 6vw, 58px);
+    }
+
+    .hero-card::before {
+      position: absolute;
+      right: -54px;
+      bottom: -78px;
+      width: 230px;
+      height: 230px;
+      border: 2px solid rgba(198, 97, 49, 0.24);
+      border-radius: 50%;
+      content: "";
     }
 
     .hero-card::after {
       position: absolute;
-      right: -58px;
-      bottom: -58px;
-      width: 180px;
-      height: 180px;
-      border: 2px solid rgba(198, 97, 49, 0.28);
+      right: 82px;
+      bottom: 38px;
+      width: 72px;
+      height: 72px;
+      border: 1px dashed rgba(36, 95, 159, 0.34);
       border-radius: 50%;
       content: "";
     }
@@ -135,21 +156,21 @@
     h2,
     h3 {
       margin: 0;
-      line-height: 1;
-      letter-spacing: -0.055em;
+      line-height: 0.98;
+      letter-spacing: -0.057em;
     }
 
     h1 {
       max-width: 10ch;
-      font-size: clamp(48px, 15vw, 118px);
+      font-size: clamp(54px, 15vw, 124px);
     }
 
     h2 {
-      font-size: clamp(34px, 9vw, 68px);
+      font-size: clamp(34px, 8.5vw, 72px);
     }
 
     h3 {
-      font-size: clamp(24px, 6vw, 38px);
+      font-size: clamp(24px, 5.8vw, 38px);
     }
 
     p {
@@ -158,9 +179,9 @@
     }
 
     .dek {
-      max-width: 670px;
+      max-width: 710px;
       margin-top: 18px;
-      color: #423a31;
+      color: #42382d;
       font-size: clamp(19px, 5vw, 27px);
       line-height: 1.25;
     }
@@ -169,7 +190,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 9px;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
     .pill {
@@ -179,9 +200,9 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 7px 12px;
-      background: #fff6e7;
+      background: #fff4e4;
       color: #51483f;
-      font: 700 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 800 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -190,29 +211,30 @@
       display: flex;
       justify-content: center;
       color: var(--faint);
-      font: 700 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      letter-spacing: 0.11em;
+      font: 800 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       animation: bob 1.7s ease-in-out infinite;
     }
 
-    section {
-      margin-top: 22px;
+    .stack {
+      display: grid;
+      gap: 22px;
     }
 
     .panel {
-      border-radius: 28px;
-      padding: clamp(20px, 5vw, 34px);
+      border-radius: 30px;
+      padding: clamp(20px, 5vw, 36px);
     }
 
-    .image-wrap {
+    .image-card {
       overflow: hidden;
       border-radius: 30px;
       padding: 10px;
       background: #fffdf7;
     }
 
-    img {
+    .image-card img {
       display: block;
       width: 100%;
       height: auto;
@@ -225,35 +247,99 @@
       font-size: 15px;
     }
 
-    .grid {
+    .caption strong {
+      color: #40362d;
+    }
+
+    .summary-grid,
+    .score-grid,
+    .indicator-grid,
+    .force-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
 
-    .metric {
-      border: 1px solid var(--line);
-      border-radius: 20px;
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .map-node {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
       padding: 18px;
+      box-shadow: none;
+    }
+
+    .map-node::before {
+      display: block;
+      width: 42px;
+      height: 4px;
+      margin-bottom: 13px;
+      border-radius: 999px;
+      background: var(--orange);
+      content: "";
+    }
+
+    .map-node.blue::before {
+      background: var(--blue);
+    }
+
+    .map-node.red::before {
+      background: var(--red);
+    }
+
+    .map-node.green::before {
+      background: var(--green);
+    }
+
+    .map-node.gold::before {
+      background: var(--gold);
+    }
+
+    .map-node h3,
+    .force h3,
+    .indicator h3 {
+      margin-bottom: 8px;
+      font-size: 22px;
+      letter-spacing: -0.025em;
+    }
+
+    .map-node p,
+    .force p,
+    .indicator p,
+    .step p {
+      font-size: 15px;
+    }
+
+    .diagram {
+      margin-top: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
       background: #fff8eb;
     }
 
-    .metric strong {
+    .diagram svg {
       display: block;
-      color: var(--ink);
-      font-size: clamp(31px, 10vw, 56px);
-      line-height: 0.92;
-      letter-spacing: -0.06em;
+      width: 100%;
+      height: auto;
     }
 
-    .metric span {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font: 700 12px/1.25 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .svg-label {
+      fill: #221d18;
+      font: 700 18px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .svg-small {
+      fill: #6d6257;
+      font: 500 13px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .steps {
@@ -264,7 +350,7 @@
 
     .step {
       display: grid;
-      grid-template-columns: 44px 1fr;
+      grid-template-columns: 46px 1fr;
       gap: 14px;
       align-items: start;
       border-radius: 22px;
@@ -274,13 +360,13 @@
 
     .num {
       display: grid;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       place-items: center;
-      border-radius: 14px;
+      border-radius: 15px;
       background: var(--ink);
       color: #fff8eb;
-      font: 800 14px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 900 14px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .step h3 {
@@ -289,17 +375,39 @@
       letter-spacing: -0.025em;
     }
 
-    .step p {
-      font-size: 15px;
+    .force,
+    .indicator,
+    .score {
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: none;
     }
 
-    .shot {
+    .score strong {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(36px, 11vw, 64px);
+      line-height: 0.9;
+      letter-spacing: -0.065em;
+    }
+
+    .score span {
+      display: block;
+      margin-top: 9px;
+      color: var(--muted);
+      font: 800 12px/1.25 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .take {
+      margin-top: 18px;
       border-left: 4px solid var(--orange);
       padding-left: 16px;
     }
 
-    .shot + .shot {
-      margin-top: 18px;
+    .take + .take {
+      margin-top: 16px;
     }
 
     .footer {
@@ -307,7 +415,7 @@
       padding-bottom: 30px;
       color: var(--faint);
       text-align: center;
-      font: 700 12px/1.3 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 800 12px/1.35 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
@@ -334,16 +442,25 @@
       }
     }
 
+    @media (min-width: 760px) {
+      .map-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 680px) {
       main {
         padding-inline: 13px;
       }
 
       .hero {
-        min-height: 92vh;
+        min-height: 94vh;
       }
 
-      .grid {
+      .summary-grid,
+      .score-grid,
+      .indicator-grid,
+      .force-grid {
         grid-template-columns: 1fr;
       }
 
@@ -379,147 +496,217 @@
   <main>
     <header class="hero">
       <div class="hero-card reveal">
-        <div class="kicker"><span class="dot" aria-hidden="true"></span> Visual Explainer Test</div>
+        <div class="kicker"><span class="dot" aria-hidden="true"></span> Expanded Visual Essay</div>
         <h1>World War Cycle</h1>
-        <p class="dek">A phone-first visual review of the Ray Dalio article: turn the argument into a compact drawing system, then grade the output honestly.</p>
+        <p class="dek">A full phone-first visual translation of the Ray Dalio article: surface crisis, alliance hardening, chokepoints, overextension, pain tolerance, the five forces, and the escalation ladder.</p>
         <div class="meta">
-          <span class="pill">English labels</span>
-          <span class="pill">Editorial illustration</span>
-          <span class="pill">No external scripts</span>
+          <span class="pill">6 illustrations</span>
+          <span class="pill">3 deterministic diagrams</span>
+          <span class="pill">Self-graded</span>
+          <span class="pill">No Google sign-in</span>
         </div>
       </div>
-      <div class="scroll-cue">Scroll the flow</div>
+      <div class="scroll-cue">Scroll the visual flow</div>
     </header>
 
-    <section class="panel reveal">
-      <span class="kicker">Article Distillation</span>
-      <h2>The claim</h2>
-      <p class="dek">Dalio argues that the visible Iran conflict is only the surface event. The deeper driver is a multi-front world-order breakdown: alliances harden, chokepoints get weaponized, overextended powers get tested, and pain tolerance matters more than raw strength.</p>
-    </section>
-
-    <section class="image-wrap reveal">
-      <img src="assets/surface-noise-hidden-cycle.png" alt="Hand-drawn visual explainer showing a surface crisis above a deeper world-order cycle with alliances, chokepoints, technology, and overextension.">
-      <p class="caption">Generated drawing: <strong>Surface Noise, Hidden Cycle</strong>. The best use is as an opening editorial image rather than an exact data diagram.</p>
-    </section>
-
-    <section class="panel reveal">
-      <span class="kicker">Grade</span>
-      <h2>Self-review</h2>
-      <div class="grid">
-        <div class="metric">
-          <strong>86</strong>
-          <span>Generated image quality</span>
+    <div class="stack">
+      <section class="panel reveal">
+        <span class="kicker">01 / The Core Read</span>
+        <h2>Not one crisis. One system.</h2>
+        <p class="dek">The article's central argument is that the visible Iran conflict is not isolated. It is one surface event in a larger historical cycle where wars, alliances, finance, technology, and political stress begin reinforcing each other.</p>
+        <div class="summary-grid">
+          <div class="map-node red">
+            <h3>Surface event</h3>
+            <p>Markets and headlines focus on the immediate war, oil, troops, elections, and the Strait of Hormuz.</p>
+          </div>
+          <div class="map-node blue">
+            <h3>Hidden structure</h3>
+            <p>Dalio wants the reader to watch the deeper world-order transition underneath the immediate crisis.</p>
+          </div>
         </div>
-        <div class="metric">
-          <strong>91</strong>
-          <span>Planning quality</span>
+      </section>
+
+      <figure class="image-card reveal">
+        <img src="assets/surface-noise-hidden-cycle.png" alt="Hand-drawn visual explainer showing a surface crisis above a deeper world-order cycle with alliances, chokepoints, technology, and overextension.">
+        <figcaption class="caption"><strong>Opening image: Surface Noise, Hidden Cycle.</strong> This remains the best hero illustration because it compresses the whole argument into one visual metaphor.</figcaption>
+      </figure>
+
+      <section class="panel reveal">
+        <span class="kicker">02 / Multi-Theater War</span>
+        <h2>The theaters connect underground.</h2>
+        <p class="dek">Dalio frames today's conflicts as separate shooting wars plus non-shooting economic, technology, capital, and influence wars that increasingly behave like one connected world-war dynamic.</p>
+      </section>
+
+      <figure class="image-card reveal">
+        <img src="assets/connected-theaters.jpg" loading="lazy" alt="Hand-drawn illustration of several separate war theaters connected by hidden cables under the floor.">
+        <figcaption class="caption"><strong>Generated image: Connected Theaters.</strong> The drawing keeps country names out of the image and lets the surrounding text carry the specific geopolitical interpretation.</figcaption>
+      </figure>
+
+      <section class="panel reveal">
+        <span class="kicker">03 / Alliance Hardening</span>
+        <h2>Relationships become rails.</h2>
+        <p class="dek">The article argues that treaties, UN votes, leader statements, energy flows, and wartime behavior reveal how sides are lining up. This is a label-heavy idea, so it should be deterministic, not image-generated.</p>
+        <div class="diagram" aria-label="Simplified alliance hardening diagram">
+          <svg viewBox="0 0 920 430" role="img">
+            <rect x="0" y="0" width="920" height="430" fill="#fff8eb"></rect>
+            <path d="M460 50 C420 115 420 315 460 380" stroke="#dfccb2" stroke-width="3" fill="none" stroke-dasharray="8 8"></path>
+            <text x="460" y="38" text-anchor="middle" class="svg-label">Hardening alignment</text>
+            <g>
+              <rect x="48" y="82" width="330" height="86" rx="22" fill="#f1dcc9" stroke="#c86131"></rect>
+              <text x="74" y="118" class="svg-label">China / Russia axis</text>
+              <text x="74" y="143" class="svg-small">Energy, diplomacy, sanctions pressure</text>
+            </g>
+            <g>
+              <rect x="48" y="226" width="330" height="86" rx="22" fill="#f4e7d4" stroke="#a53a31"></rect>
+              <text x="74" y="262" class="svg-label">Iran / aligned partners</text>
+              <text x="74" y="287" class="svg-small">Regional pressure, missiles, chokepoints</text>
+            </g>
+            <g>
+              <rect x="542" y="82" width="330" height="86" rx="22" fill="#dce7f2" stroke="#245f9f"></rect>
+              <text x="568" y="118" class="svg-label">US / Europe / Israel</text>
+              <text x="568" y="143" class="svg-small">Security guarantees and military reach</text>
+            </g>
+            <g>
+              <rect x="542" y="226" width="330" height="86" rx="22" fill="#e8ead8" stroke="#576b42"></rect>
+              <text x="568" y="262" class="svg-label">GCC / Japan / Australia</text>
+              <text x="568" y="287" class="svg-small">Energy, bases, trade routes, deterrence</text>
+            </g>
+            <path d="M378 125 C442 104 498 104 542 125" stroke="#6f685f" stroke-width="3" fill="none"></path>
+            <path d="M378 269 C442 290 498 290 542 269" stroke="#6f685f" stroke-width="3" fill="none"></path>
+            <path d="M213 168 L213 226" stroke="#c86131" stroke-width="3" fill="none"></path>
+            <path d="M707 168 L707 226" stroke="#245f9f" stroke-width="3" fill="none"></path>
+            <text x="460" y="364" text-anchor="middle" class="svg-small">Simplified visual model of the article's argument, not a factual alliance database.</text>
+          </svg>
         </div>
-        <div class="metric">
-          <strong>88</strong>
-          <span>Overall readiness</span>
+      </section>
+
+      <section class="panel reveal">
+        <span class="kicker">04 / Chokepoints</span>
+        <h2>Flow becomes leverage.</h2>
+        <p class="dek">The Strait of Hormuz matters in the article because a narrow physical route can become an economic and geopolitical weapon. The visual idea is simple: the world sees ships, but the strategic power is the hidden valve.</p>
+      </section>
+
+      <figure class="image-card reveal">
+        <img src="assets/chokepoint-valve.jpg" loading="lazy" alt="Hand-drawn cutaway of a narrow sea passage with ships above and a hidden hand turning a valve below.">
+        <figcaption class="caption"><strong>Generated image: Chokepoint Valve.</strong> Strong metaphor, good mobile readability. It intentionally avoids real maps and flags.</figcaption>
+      </figure>
+
+      <section class="panel reveal">
+        <span class="kicker">05 / Historical Template</span>
+        <h2>The escalation ladder.</h2>
+        <p class="dek">Dalio's strongest structural section is the 13-step sequence from power parity to a new order. This should be deterministic so the steps are readable and stable.</p>
+        <div class="steps">
+          <article class="step reveal"><div class="num">01</div><div><h3>Power parity</h3><p>Dominant and rising powers become comparable and begin challenging each other.</p></div></article>
+          <article class="step reveal"><div class="num">02</div><div><h3>Economic war</h3><p>Sanctions, trade blockages, and capital restrictions intensify.</p></div></article>
+          <article class="step reveal"><div class="num">03</div><div><h3>Alliance hardening</h3><p>Countries sort into blocs through treaties, votes, statements, and behavior.</p></div></article>
+          <article class="step reveal"><div class="num">04</div><div><h3>Proxy wars</h3><p>Major powers fight indirectly through smaller theaters and aligned states.</p></div></article>
+          <article class="step reveal"><div class="num">05</div><div><h3>Financial stress</h3><p>Deficits, debts, and overextension grow, especially for leading powers.</p></div></article>
+          <article class="step reveal"><div class="num">06</div><div><h3>State control</h3><p>Governments tighten control over critical industries and supply chains.</p></div></article>
+          <article class="step reveal"><div class="num">07</div><div><h3>Chokepoints weaponized</h3><p>Straits, energy flows, and trade routes become pressure points.</p></div></article>
+          <article class="step reveal"><div class="num">08</div><div><h3>War technology</h3><p>New military technologies reshape costs, reach, and escalation risk.</p></div></article>
+          <article class="step reveal"><div class="num">09</div><div><h3>Multi-theater conflict</h3><p>Several conflicts happen at once, stretching attention, money, and logistics.</p></div></article>
+          <article class="step reveal"><div class="num">10</div><div><h3>Internal discipline</h3><p>States demand loyalty and suppress opposition as war pressure rises.</p></div></article>
+          <article class="step reveal"><div class="num">11</div><div><h3>Direct combat</h3><p>Major powers move from indirect pressure into direct military confrontation.</p></div></article>
+          <article class="step reveal"><div class="num">12</div><div><h3>Financial repression</h3><p>Taxes, debt issuance, money creation, FX controls, and capital controls finance war.</p></div></article>
+          <article class="step reveal"><div class="num">13</div><div><h3>New order</h3><p>The winner shapes the next order after the losing side can no longer resist.</p></div></article>
         </div>
-      </div>
-      <p class="caption">Strong abstraction, readable English, and a useful central metaphor. Main caveat: exact labels should be handled with deterministic SVG/HTML when precision matters.</p>
-    </section>
+      </section>
 
-    <section class="panel reveal">
-      <span class="kicker">What The Drawing Captures</span>
-      <h2>Visual logic</h2>
-      <div class="shot">
-        <h3>Surface noise</h3>
-        <p>The immediate crisis is shown as attention-grabbing weather above the scene, not as the full story.</p>
-      </div>
-      <div class="shot">
-        <h3>Hidden cycle</h3>
-        <p>The deeper mechanism is a turning machine underneath: debt, alliances, chokepoints, technology, and political stress reinforcing each other.</p>
-      </div>
-      <div class="shot">
-        <h3>Operator figure</h3>
-        <p>The human figure works as the viewer: trying to read the whole system instead of reacting to headlines.</p>
-      </div>
-    </section>
+      <section class="panel reveal">
+        <span class="kicker">06 / Overextension</span>
+        <h2>Too many boards.</h2>
+        <p class="dek">The article repeatedly returns to one strategic question: can the dominant power defend faraway commitments while another theater opens elsewhere?</p>
+      </section>
 
-    <section class="panel reveal">
-      <span class="kicker">Escalation Ladder</span>
-      <h2>The 13-step cycle</h2>
-      <div class="steps">
-        <article class="step reveal">
-          <div class="num">01</div>
-          <div><h3>Power parity</h3><p>Dominant and rising powers become roughly comparable, then challenge each other.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">02</div>
-          <div><h3>Economic war</h3><p>Sanctions, trade blockages, and capital restrictions intensify.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">03</div>
-          <div><h3>Alliance hardening</h3><p>Countries sort into blocs through treaties, UN votes, statements, and behavior.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">04</div>
-          <div><h3>Proxy wars</h3><p>Major powers fight indirectly through smaller theaters and aligned states.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">05</div>
-          <div><h3>Financial stress</h3><p>Deficits, debt, and overextension grow, especially for the leading power.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">06</div>
-          <div><h3>State control</h3><p>Governments tighten control over critical industries and supply chains.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">07</div>
-          <div><h3>Chokepoints weaponized</h3><p>Straits, energy flows, and trade routes become pressure points.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">08</div>
-          <div><h3>War technology</h3><p>Missiles, drones, cyber systems, and new weapons reshape the battlefield.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">09</div>
-          <div><h3>Multi-theater conflict</h3><p>Several conflicts happen at once, stretching attention, money, and logistics.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">10</div>
-          <div><h3>Internal discipline</h3><p>States demand loyalty and suppress opposition as war pressure rises.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">11</div>
-          <div><h3>Direct combat</h3><p>Major powers move from indirect pressure into direct military confrontation.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">12</div>
-          <div><h3>Financial repression</h3><p>Taxes, debt issuance, money creation, FX controls, and capital controls finance the war.</p></div>
-        </article>
-        <article class="step reveal">
-          <div class="num">13</div>
-          <div><h3>New order</h3><p>The winner designs the next order after the losing side can no longer resist.</p></div>
-        </article>
-      </div>
-    </section>
+      <figure class="image-card reveal">
+        <img src="assets/overextended-power.jpg" loading="lazy" alt="Hand-drawn strategist at a desk holding tangled strings connected to distant chessboards.">
+        <figcaption class="caption"><strong>Generated image: Overextended Power.</strong> One of the strongest images in the set. It translates bases, commitments, and multi-front risk into a single physical action.</figcaption>
+      </figure>
 
-    <section class="panel reveal">
-      <span class="kicker">Next Best Images</span>
-      <h2>What I would build next</h2>
-      <div class="shot">
-        <h3>Alliance map</h3>
-        <p>A deterministic SVG showing bloc alignment, not a generated image. This is where label accuracy matters.</p>
-      </div>
-      <div class="shot">
-        <h3>Overextension board</h3>
-        <p>A single figure trying to cover three distant chessboards: Middle East, Europe, and Asia.</p>
-      </div>
-      <div class="shot">
-        <h3>Pain tolerance scale</h3>
-        <p>A stark comparison of power versus endurance, which is one of the article's clearest visual arguments.</p>
-      </div>
-    </section>
+      <section class="panel reveal">
+        <span class="kicker">07 / Watcher Dashboard</span>
+        <h2>What leaders watch.</h2>
+        <p class="dek">A useful companion visual is an indicator dashboard. It turns the essay from a prediction into a watchlist of signals.</p>
+        <div class="indicator-grid">
+          <div class="indicator"><h3>Military depletion</h3><p>Stockpiles, bases, logistics strain, and readiness across theaters.</p></div>
+          <div class="indicator"><h3>Financial pressure</h3><p>Deficits, debt issuance, money creation, and capital restrictions.</p></div>
+          <div class="indicator"><h3>Alliance behavior</h3><p>UN votes, treaties, energy flows, statements, and military support.</p></div>
+          <div class="indicator"><h3>Public endurance</h3><p>Polls, election pressure, regime control, and willingness to absorb pain.</p></div>
+        </div>
+      </section>
 
-    <footer class="footer">Static page. Public link. No Google sign-in.</footer>
+      <section class="panel reveal">
+        <span class="kicker">08 / Pain Tolerance</span>
+        <h2>Power is not endurance.</h2>
+        <p class="dek">Dalio's most visual line of reasoning is that wars are not won by having the largest machine. They are won when the other side stops fighting.</p>
+      </section>
+
+      <figure class="image-card reveal">
+        <img src="assets/pain-tolerance.jpg" loading="lazy" alt="Hand-drawn illustration of a huge stalled war machine and a smaller battered figure continuing down a long road.">
+        <figcaption class="caption"><strong>Generated image: Pain Tolerance.</strong> This works because it avoids combat spectacle and focuses on duration, exhaustion, and resolve.</figcaption>
+      </figure>
+
+      <section class="panel reveal">
+        <span class="kicker">09 / The Five Forces</span>
+        <h2>The machine underneath.</h2>
+        <p class="dek">Dalio attributes the cycle to five large forces. The generated image gives the metaphor; the deterministic cards preserve the exact categories.</p>
+        <div class="force-grid">
+          <div class="force"><h3>Money and debt</h3><p>Monetary order and disorder create pressure underneath geopolitics.</p></div>
+          <div class="force"><h3>Domestic politics</h3><p>Wealth and value gaps weaken internal cohesion.</p></div>
+          <div class="force"><h3>World order</h3><p>External power balances shift as old rules lose enforcement.</p></div>
+          <div class="force"><h3>Technology</h3><p>New tools drive both productivity and new forms of war.</p></div>
+          <div class="force"><h3>Nature</h3><p>Droughts, floods, pandemics, and shocks add pressure to the system.</p></div>
+        </div>
+      </section>
+
+      <figure class="image-card reveal">
+        <img src="assets/five-forces-machine.jpg" loading="lazy" alt="Hand-drawn clockwork engine fed by five symbolic forces: money, domestic conflict, world order, technology, and nature.">
+        <figcaption class="caption"><strong>Generated image: Five Forces Machine.</strong> Good conceptual fit. It should be paired with exact text cards because the image intentionally contains no labels.</figcaption>
+      </figure>
+
+      <section class="panel reveal">
+        <span class="kicker">10 / Article Structure</span>
+        <h2>The full flow as a visual script.</h2>
+        <div class="map-grid">
+          <div class="map-node red"><h3>1. Surface conflict</h3><p>Near-term war details matter, but they are not the whole picture.</p></div>
+          <div class="map-node blue"><h3>2. Connected theaters</h3><p>Several wars and non-shooting wars increasingly interact.</p></div>
+          <div class="map-node green"><h3>3. Sides line up</h3><p>Alliances become visible through behavior, energy, and votes.</p></div>
+          <div class="map-node gold"><h3>4. History pattern</h3><p>Past world-order breakdowns provide a template for the sequence.</p></div>
+          <div class="map-node red"><h3>5. Endurance test</h3><p>The winner is often the side that can take pain the longest.</p></div>
+          <div class="map-node blue"><h3>6. Watch indicators</h3><p>The practical output is a dashboard of signals, not one fixed forecast.</p></div>
+        </div>
+      </section>
+
+      <section class="panel reveal">
+        <span class="kicker">11 / Self Grade</span>
+        <h2>How this version did.</h2>
+        <div class="score-grid">
+          <div class="score"><strong>91</strong><span>Visual coverage</span></div>
+          <div class="score"><strong>88</strong><span>Generated image quality</span></div>
+          <div class="score"><strong>93</strong><span>Mobile delivery</span></div>
+          <div class="score"><strong>89</strong><span>Article faithfulness</span></div>
+        </div>
+        <div class="take">
+          <h3>What works</h3>
+          <p>The piece now feels like a real visual essay, not a single demo image. It uses generated illustrations for metaphor and deterministic sections for exact labels, which is the right hybrid approach.</p>
+        </div>
+        <div class="take">
+          <h3>What still needs work</h3>
+          <p>The generated style is consistent enough, but not perfectly identical across all images. A production version should use a locked style reference or generate all images in one curated batch with tighter art direction.</p>
+        </div>
+        <div class="take">
+          <h3>Overall grade: A- / 90</h3>
+          <p>Strong enough to validate the workflow. The remaining gap is not delivery or structure; it is tighter art consistency and more deliberate pacing if this becomes a repeatable article-to-visual product.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">Static public page. No Google sign-in. No external scripts.</footer>
   </main>
 
   <script>
     const progress = document.querySelector("#progress-bar");
+
     const updateProgress = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
@@ -542,4 +729,3 @@
   </script>
 </body>
 </html>
-
