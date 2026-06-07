@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ray Dalio Visual Review</title>
+  <style>
+    :root {
+      --ink: #171512;
+      --muted: #6f685f;
+      --faint: #968b7e;
+      --paper: #f8f0e3;
+      --paper-2: #fffaf0;
+      --line: #deceb8;
+      --orange: #c86131;
+      --red: #a9372d;
+      --blue: #245f9f;
+      --green: #546b3e;
+      --shadow: rgba(70, 47, 25, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% -6%, rgba(198, 97, 49, 0.18), transparent 28rem),
+        radial-gradient(circle at 100% 12%, rgba(36, 95, 159, 0.12), transparent 26rem),
+        linear-gradient(180deg, #fff8ed 0%, var(--paper) 52%, #efe0cd 100%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+      opacity: 0.26;
+      background-image:
+        linear-gradient(rgba(23, 21, 18, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 21, 18, 0.05) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 100%;
+      height: 4px;
+      background: rgba(23, 21, 18, 0.08);
+    }
+
+    .progress span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--red));
+    }
+
+    main {
+      width: min(100%, 920px);
+      margin: 0 auto;
+      padding: 22px 16px 70px;
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      align-content: center;
+      gap: 24px;
+      padding: 42px 0 24px;
+    }
+
+    .hero-card,
+    .panel,
+    .step,
+    .image-wrap {
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, 0.86);
+      box-shadow: 0 24px 70px var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: clamp(24px, 6vw, 54px);
+    }
+
+    .hero-card::after {
+      position: absolute;
+      right: -58px;
+      bottom: -58px;
+      width: 180px;
+      height: 180px;
+      border: 2px solid rgba(198, 97, 49, 0.28);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .kicker {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--orange);
+      font: 800 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--orange);
+      box-shadow: 16px 0 0 var(--blue), 32px 0 0 var(--red);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    h1 {
+      max-width: 10ch;
+      font-size: clamp(48px, 15vw, 118px);
+    }
+
+    h2 {
+      font-size: clamp(34px, 9vw, 68px);
+    }
+
+    h3 {
+      font-size: clamp(24px, 6vw, 38px);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .dek {
+      max-width: 670px;
+      margin-top: 18px;
+      color: #423a31;
+      font-size: clamp(19px, 5vw, 27px);
+      line-height: 1.25;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: #fff6e7;
+      color: #51483f;
+      font: 700 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue {
+      display: flex;
+      justify-content: center;
+      color: var(--faint);
+      font: 700 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      animation: bob 1.7s ease-in-out infinite;
+    }
+
+    section {
+      margin-top: 22px;
+    }
+
+    .panel {
+      border-radius: 28px;
+      padding: clamp(20px, 5vw, 34px);
+    }
+
+    .image-wrap {
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 10px;
+      background: #fffdf7;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+    }
+
+    .caption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      background: #fff8eb;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(31px, 10vw, 56px);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font: 700 12px/1.25 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: none;
+    }
+
+    .num {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff8eb;
+      font: 800 14px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .step h3 {
+      margin-bottom: 5px;
+      font-size: 21px;
+      letter-spacing: -0.025em;
+    }
+
+    .step p {
+      font-size: 15px;
+    }
+
+    .shot {
+      border-left: 4px solid var(--orange);
+      padding-left: 16px;
+    }
+
+    .shot + .shot {
+      margin-top: 18px;
+    }
+
+    .footer {
+      margin-top: 34px;
+      padding-bottom: 30px;
+      color: var(--faint);
+      text-align: center;
+      font: 700 12px/1.3 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px) scale(0.99);
+      transition: opacity 620ms ease, transform 620ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes bob {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(7px);
+      }
+    }
+
+    @media (max-width: 680px) {
+      main {
+        padding-inline: 13px;
+      }
+
+      .hero {
+        min-height: 92vh;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 38px 1fr;
+        gap: 12px;
+      }
+
+      .num {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .scroll-cue,
+      .reveal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <main>
+    <header class="hero">
+      <div class="hero-card reveal">
+        <div class="kicker"><span class="dot" aria-hidden="true"></span> Visual Explainer Test</div>
+        <h1>World War Cycle</h1>
+        <p class="dek">A phone-first visual review of the Ray Dalio article: turn the argument into a compact drawing system, then grade the output honestly.</p>
+        <div class="meta">
+          <span class="pill">English labels</span>
+          <span class="pill">Editorial illustration</span>
+          <span class="pill">No external scripts</span>
+        </div>
+      </div>
+      <div class="scroll-cue">Scroll the flow</div>
+    </header>
+
+    <section class="panel reveal">
+      <span class="kicker">Article Distillation</span>
+      <h2>The claim</h2>
+      <p class="dek">Dalio argues that the visible Iran conflict is only the surface event. The deeper driver is a multi-front world-order breakdown: alliances harden, chokepoints get weaponized, overextended powers get tested, and pain tolerance matters more than raw strength.</p>
+    </section>
+
+    <section class="image-wrap reveal">
+      <img src="assets/surface-noise-hidden-cycle.png" alt="Hand-drawn visual explainer showing a surface crisis above a deeper world-order cycle with alliances, chokepoints, technology, and overextension.">
+      <p class="caption">Generated drawing: <strong>Surface Noise, Hidden Cycle</strong>. The best use is as an opening editorial image rather than an exact data diagram.</p>
+    </section>
+
+    <section class="panel reveal">
+      <span class="kicker">Grade</span>
+      <h2>Self-review</h2>
+      <div class="grid">
+        <div class="metric">
+          <strong>86</strong>
+          <span>Generated image quality</span>
+        </div>
+        <div class="metric">
+          <strong>91</strong>
+          <span>Planning quality</span>
+        </div>
+        <div class="metric">
+          <strong>88</strong>
+          <span>Overall readiness</span>
+        </div>
+      </div>
+      <p class="caption">Strong abstraction, readable English, and a useful central metaphor. Main caveat: exact labels should be handled with deterministic SVG/HTML when precision matters.</p>
+    </section>
+
+    <section class="panel reveal">
+      <span class="kicker">What The Drawing Captures</span>
+      <h2>Visual logic</h2>
+      <div class="shot">
+        <h3>Surface noise</h3>
+        <p>The immediate crisis is shown as attention-grabbing weather above the scene, not as the full story.</p>
+      </div>
+      <div class="shot">
+        <h3>Hidden cycle</h3>
+        <p>The deeper mechanism is a turning machine underneath: debt, alliances, chokepoints, technology, and political stress reinforcing each other.</p>
+      </div>
+      <div class="shot">
+        <h3>Operator figure</h3>
+        <p>The human figure works as the viewer: trying to read the whole system instead of reacting to headlines.</p>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <span class="kicker">Escalation Ladder</span>
+      <h2>The 13-step cycle</h2>
+      <div class="steps">
+        <article class="step reveal">
+          <div class="num">01</div>
+          <div><h3>Power parity</h3><p>Dominant and rising powers become roughly comparable, then challenge each other.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">02</div>
+          <div><h3>Economic war</h3><p>Sanctions, trade blockages, and capital restrictions intensify.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">03</div>
+          <div><h3>Alliance hardening</h3><p>Countries sort into blocs through treaties, UN votes, statements, and behavior.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">04</div>
+          <div><h3>Proxy wars</h3><p>Major powers fight indirectly through smaller theaters and aligned states.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">05</div>
+          <div><h3>Financial stress</h3><p>Deficits, debt, and overextension grow, especially for the leading power.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">06</div>
+          <div><h3>State control</h3><p>Governments tighten control over critical industries and supply chains.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">07</div>
+          <div><h3>Chokepoints weaponized</h3><p>Straits, energy flows, and trade routes become pressure points.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">08</div>
+          <div><h3>War technology</h3><p>Missiles, drones, cyber systems, and new weapons reshape the battlefield.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">09</div>
+          <div><h3>Multi-theater conflict</h3><p>Several conflicts happen at once, stretching attention, money, and logistics.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">10</div>
+          <div><h3>Internal discipline</h3><p>States demand loyalty and suppress opposition as war pressure rises.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">11</div>
+          <div><h3>Direct combat</h3><p>Major powers move from indirect pressure into direct military confrontation.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">12</div>
+          <div><h3>Financial repression</h3><p>Taxes, debt issuance, money creation, FX controls, and capital controls finance the war.</p></div>
+        </article>
+        <article class="step reveal">
+          <div class="num">13</div>
+          <div><h3>New order</h3><p>The winner designs the next order after the losing side can no longer resist.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <span class="kicker">Next Best Images</span>
+      <h2>What I would build next</h2>
+      <div class="shot">
+        <h3>Alliance map</h3>
+        <p>A deterministic SVG showing bloc alignment, not a generated image. This is where label accuracy matters.</p>
+      </div>
+      <div class="shot">
+        <h3>Overextension board</h3>
+        <p>A single figure trying to cover three distant chessboards: Middle East, Europe, and Asia.</p>
+      </div>
+      <div class="shot">
+        <h3>Pain tolerance scale</h3>
+        <p>A stark comparison of power versus endurance, which is one of the article's clearest visual arguments.</p>
+      </div>
+    </section>
+
+    <footer class="footer">Static page. Public link. No Google sign-in.</footer>
+  </main>
+
+  <script>
+    const progress = document.querySelector("#progress-bar");
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    };
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+  </script>
+</body>
+</html>
+
